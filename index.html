@@ -27,7 +27,7 @@ h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:12px}
 nav{position:sticky;top:0;z-index:20;background:rgba(8,48,47,.94);backdrop-filter:blur(8px)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
 nav b{font-family:var(--disp);color:var(--white);font-size:1.05rem}
-nav .btn{padding:8px 16px;font-size:.9rem}
+nav .btn{padding:8px 16px;font-size:.9rem}.lv{color:#fff;font-weight:700;text-decoration:none;margin-right:16px}.nr{display:flex;align-items:center}
 
 /* hero */
 .hero{background:linear-gradient(180deg,var(--deep) 0%,var(--lagoon) 70%,#13808a 100%);color:var(--white);padding:56px 0 0;overflow:hidden}
@@ -119,14 +119,14 @@ footer{text-align:center;padding:30px 20px 110px;color:#4a6b67;font-size:.9rem}
  .prizes{grid-template-columns:1fr}
  section{padding:52px 0}
  .tl li{grid-template-columns:84px 1fr}.tl li::before{left:101px}
- nav .btn{display:none}
+ nav .btn{display:none}.lv{margin:0}
  .sticky{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:30;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Langkawi Team Event</b><a class="btn wa" href="#join">Sign up your team</a></div></nav>
+<nav><div class="wrap"><b>Langkawi Team Event</b><span class="nr"><a class="lv" href="live.html">Live scores</a><a class="btn wa" href="#join">Sign up your team</a></span></div></nav>
 
 <header class="hero">
 <div class="wrap">
@@ -135,6 +135,7 @@ footer{text-align:center;padding:30px 20px 110px;color:#4a6b67;font-size:.9rem}
   <p>Eight teams. Five players each. One night of rallies, comebacks and bragging rights.</p>
   <div class="facts"><span>24 December 2026</span><span>7PM – 12AM</span><span>Court Buddy Langkawi</span></div>
   <a class="btn wa" href="#join">Register your team</a>
+  <p style="margin:14px 0 0"><a href="live.html" style="color:var(--pickle);font-weight:700">Watch live scores and brackets</a></p>
  </div>
  <svg class="scene" viewBox="0 0 600 340" role="img" aria-label="A pickleball bouncing back and forth over a net on a small palm island">
   <circle cx="470" cy="70" r="34" fill="#ffc93c"/>
@@ -243,7 +244,7 @@ footer{text-align:center;padding:30px 20px 110px;color:#4a6b67;font-size:.9rem}
  <details><summary>I want to play but I do not have a team</summary><p>Message us on WhatsApp. We will list you as a free agent and help find you a team.</p></details>
  <details><summary>How many teams can join?</summary><p>8 teams. Message us early to hold your spot.</p></details>
  <details><summary>How much does it cost?</summary><p>RM150 per team, not per player.</p></details>
- <details><summary>Where can I follow scores on the night?</summary><p>Live groups, order of play and the bracket will be on this website.</p></details>
+ <details><summary>Where can I follow scores on the night?</summary><p>Open the Live scores page on this website. It shows groups, order of play and the bracket, and updates by itself.</p></details>
 </div></section>
 
 <section id="join" style="padding-top:0"><div class="wrap">

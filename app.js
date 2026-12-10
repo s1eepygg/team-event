@@ -25,9 +25,16 @@ async function load(){
 }
 function res(m){
  let a=0,b=0,pa=0,pb=0;
- (m.games||[]).forEach(g=>{if(g.a>g.b)a++;else if(g.b>g.a)b++;pa+=g.a;pb+=g.b});
+ (m.games||[]).forEach(g=>{if(g.a==null||g.b==null)return;if(g.a>g.b)a++;else if(g.b>g.a)b++;pa+=g.a;pb+=g.b});
  return{a,b,pa,pb};
 }
+const scored=m=>(m.games||[]).filter(g=>g.a!=null&&g.b!=null).length;
+// Which roster slots can fill each game, and the default pairing (organiser can change per match)
+const MEN=[2,3,4];
+const ELIG=[[[0],[1]],[MEN,MEN],[[0],MEN],[MEN,[1]],[MEN,MEN]];
+const DEF=[[0,1],[2,3],[0,4],[2,1],[3,4]];
+const pname=(t,i)=>((t&&t.players||[])[i])||ROLES[i];
+const pp=(g,i,s)=>(g&&g["p"+s])||DEF[i];
 const winner=m=>{const r=res(m);return r.a>r.b?m.t1:m.t2};
 const loser=m=>{const r=res(m);return r.a>r.b?m.t2:m.t1};
 

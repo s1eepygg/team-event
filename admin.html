@@ -12,7 +12,7 @@ button{background:var(--pickle);border:0;font-weight:700;cursor:pointer;color:va
 button.alt{background:var(--sun)}
 .card,.tm,details{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid #d3e8e1}
 .tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}.tm b{grid-column:1/-1}
-.gm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.gm span{flex:1 1 220px}.gm input{width:64px}
+.gm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.gm span{flex:0 1 auto}.gm input{width:64px}.gm select{padding:6px;max-width:120px}
 summary{cursor:pointer;font-weight:700}small{color:#4a6b67}
 #err{color:#b3261e;font-weight:700}
 </style></head><body>
@@ -39,7 +39,6 @@ const $=id=>document.getElementById(id);
 let D={teams:[],matches:[]},open=new Set();
 const run=f=>async()=>{$("err").textContent="";try{await f();await refresh()}catch(e){$("err").textContent=e.message}};
 const T=id=>(D.teams.find(t=>t.id==id)||{name:"?"}).name;
-const pn=(id,g)=>{const p=(D.teams.find(t=>t.id==id)||{}).players||[];return esc((p[g[1]]||ROLES[g[1]])+" + "+(p[g[2]]||ROLES[g[2]]))};
 const post=(p,b)=>api(p,{method:"POST",body:JSON.stringify(b)});
 const patch=(p,b)=>api(p,{method:"PATCH",body:JSON.stringify(b)});
 
@@ -77,12 +76,16 @@ $("fx").onclick=run(async()=>{
 });
 
 const LBL=m=>m.stage=="group"?"Group "+m.grp:STAGE[m.stage];
+const team=id=>D.teams.find(x=>x.id==id);
+const sel=(m,i,s)=>{const t=team(s==1?m.t1:m.t2),cur=pp((m.games||[])[i],i,s);
+ return ELIG[i].map((list,k)=>`<select class="s${s}">`+list.map(ix=>`<option value="${ix}"${ix==cur[k]?" selected":""}>${esc(pname(t,ix))}</option>`).join("")+`</select>`).join(" + ")};
 function drawMs(){
  $("ms").innerHTML=D.matches.map(m=>{
   const r=res(m);
   return `<details data-m="${m.id}"${open.has(m.id)?" open":""}><summary>${LBL(m)} · Court ${m.court} · ${esc(m.slot)} · ${esc(T(m.t1))} vs ${esc(T(m.t2))}${m.done?` · ✓ ${r.a}-${r.b}`:""}</summary>`+
-  GAMES.map((g,i)=>{const x=(m.games||[])[i]||{};return `<div class="gm"><span>Game ${i+1}, ${g[0]}<br><small>${pn(m.t1,g)} vs ${pn(m.t2,g)}</small></span><input type="number" min="0" class="a" value="${x.a??""}"> - <input type="number" min="0" class="b" value="${x.b??""}"></div>`}).join("")+
-  (m.stage!="group"?`<label><input type="checkbox" class="sk"${m.done&&(m.games||[]).length<5?" checked":""}> Skip remaining games (running out of time)</label><br>`:"")+
+  `<p><small>Pick who plays each game (each player max 2 games), then enter scores.</small></p>`+
+  GAMES.map((g,i)=>{const x=(m.games||[])[i]||{};return `<div class="gm"><b>G${i+1} ${g[0]}</b><span>${sel(m,i,1)}</span> vs <span>${sel(m,i,2)}</span><input type="number" min="0" class="a" value="${x.a??""}"> - <input type="number" min="0" class="b" value="${x.b??""}"></div>`}).join("")+
+  (m.stage!="group"?`<label><input type="checkbox" class="sk"${m.done&&scored(m)<5?" checked":""}> Skip remaining games (running out of time)</label><br>`:"")+
   `<button class="sv">Save match</button></details>`}).join("")||"<p><small>No matches yet.</small></p>";
 }
 $("ms").addEventListener("toggle",e=>{const id=+e.target.dataset.m;e.target.open?open.add(id):open.delete(id)},true);
@@ -90,10 +93,19 @@ $("ms").onclick=e=>{
  if(!e.target.classList.contains("sv"))return;
  const d=e.target.closest("details"),id=+d.dataset.m,m=D.matches.find(x=>x.id==id);
  run(async()=>{
-  const games=[];
-  d.querySelectorAll(".gm").forEach(row=>{const a=row.querySelector(".a").value,b=row.querySelector(".b").value;if(a!==""&&b!=="")games.push({a:+a,b:+b})});
-  const r=res({games}),sk=d.querySelector(".sk");
-  const done=m.stage=="group"?games.length==5:(games.length==5||(sk&&sk.checked&&Math.max(r.a,r.b)>=3));
+  const games=[],cnt={1:{},2:{}};
+  d.querySelectorAll(".gm").forEach((row,i)=>{
+   const a=row.querySelector(".a").value,b=row.querySelector(".b").value,g={a:a===""?null:+a,b:b===""?null:+b};
+   [1,2].forEach(s=>{
+    g["p"+s]=[...row.querySelectorAll(".s"+s)].map(x=>+x.value);
+    if(g["p"+s][0]==g["p"+s][1])throw new Error("Game "+(i+1)+": pick two different players.");
+    g["p"+s].forEach(v=>cnt[s][v]=(cnt[s][v]||0)+1);
+   });
+   games.push(g);
+  });
+  [1,2].forEach(s=>Object.keys(cnt[s]).forEach(v=>{if(cnt[s][v]>2)throw new Error(pname(team(m["t"+s]),+v)+" is in more than 2 games.")}));
+  const r=res({games}),n=scored({games}),sk=d.querySelector(".sk");
+  const done=m.stage=="group"?n==5:(n==5||(sk&&sk.checked&&Math.max(r.a,r.b)>=3));
   await patch("matches?id=eq."+id,{games,done});
  })();
 };
