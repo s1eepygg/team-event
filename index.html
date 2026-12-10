@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickleball Langkawi Team Event · 24 Dec 2026</title>
+<meta name="description" content="8 teams, 4 courts, one night at Court Buddy Langkawi. RM150 per team, RM750 in prizes. Sign up on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lagoon:#0b5d63;--deep:#08302f;--pickle:#8fd14f;--sun:#ffc93c;--foam:#e9f6f1;--ink:#12302e;--white:#fff;
+--r:18px;--disp:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--foam);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:12px}
+.lead{max-width:60ch;margin-bottom:32px;color:#2f4e4b}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--pickle);color:var(--deep);font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;border:0;font-size:1rem;transition:transform .15s,background .15s}
+.btn:hover{background:#a3e069;transform:translateY(-2px)}
+.btn svg{width:20px;height:20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,48,47,.94);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav b{font-family:var(--disp);color:var(--white);font-size:1.05rem}
+nav .btn{padding:8px 16px;font-size:.9rem}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--deep) 0%,var(--lagoon) 70%,#13808a 100%);color:var(--white);padding:56px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:800}
+.hero h1 span{display:block;color:var(--pickle)}
+.hero p{margin:16px 0 24px;max-width:44ch;color:#cfe9e4;font-size:1.1rem}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;font-size:.95rem}
+.scene{width:100%;display:block}
+.wave{animation:drift 7s ease-in-out infinite alternate}
+.wave.b{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translateX(-40px)}}
+.shadow{animation:sh 3s linear infinite;transform-origin:300px 250px}
+@keyframes sh{0%,100%{transform:scaleX(.5);opacity:.15}50%{transform:scaleX(1);opacity:.35}}
+
+/* strip */
+.strip{background:var(--sun);color:var(--deep);padding:22px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
+.strip b{display:block;font-family:var(--disp);font-size:1.9rem;line-height:1.1}
+.strip small{font-size:.9rem}
+
+/* night timeline */
+.tl{list-style:none;padding:0;position:relative;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:0 0 28px;position:relative}
+.tl li::before{content:"";position:absolute;left:127px;top:8px;bottom:-8px;width:3px;background:var(--lagoon);opacity:.25}
+.tl li:last-child::before{display:none}
+.tl time{font-family:var(--disp);font-weight:800;font-size:1.15rem;text-align:right;color:var(--lagoon)}
+.tl li div{padding-left:26px;position:relative}
+.tl li div::before{content:"";position:absolute;left:-10px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--pickle);border:3px solid var(--foam);box-shadow:0 0 0 3px var(--lagoon)}
+.tl h3{font-size:1.25rem;margin-bottom:2px}
+
+/* match */
+.dark{background:var(--deep);color:var(--white)}
+.dark .lead{color:#b9d6d1}
+.team{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer;padding:10px 16px;border-radius:999px;color:var(--deep);transition:transform .15s,opacity .2s,box-shadow .2s}
+.chip small{font-weight:500;opacity:.75;margin-left:4px}
+.c-V{background:var(--sun)}.c-W{background:#ffa7c4}.c-M{background:#9fdcf0}
+.games{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.game{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:var(--r);padding:16px 14px;transition:opacity .25s,background .25s,transform .25s}
+.game h3{font-size:1rem;color:var(--pickle);margin-bottom:2px}
+.game p{font-size:.85rem;color:#b9d6d1;margin-bottom:12px;line-height:1.35}
+.pair{display:flex;gap:6px;flex-wrap:wrap}
+.pair i{font-style:normal;font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:999px;color:var(--deep)}
+.pick .game{opacity:.3}
+.pick .game.on{opacity:1;background:rgba(143,209,79,.22);transform:translateY(-4px)}
+.chip.sel{box-shadow:0 0 0 4px var(--pickle);transform:scale(1.06)}
+.note{margin-top:22px;color:#b9d6d1;font-size:.95rem}
+
+/* bracket */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--white);border-radius:var(--r);padding:22px;border:2px solid #d3e8e1}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card ul{padding-left:20px}
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 16px}
+.grp div{background:var(--foam);border-radius:12px;padding:12px;font-weight:700}
+.grp small{display:block;font-weight:400;color:#4a6b67;font-size:.85rem}
+.bk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:center;margin-top:8px}
+.m{background:var(--foam);border-radius:12px;padding:10px 12px;font-size:.9rem;text-align:center;border:2px solid #cfe5de}
+.m.f{background:var(--sun);border-color:var(--sun);font-weight:700}
+.m.t{border-style:dashed}
+.m small{display:block;font-size:.75rem;color:#4a6b67}
+.stack{display:grid;gap:10px}
+
+/* prizes */
+.prizes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end}
+.pz{border-radius:var(--r);padding:22px;text-align:center;color:var(--deep)}
+.pz b{display:block;font-family:var(--disp);font-size:2.2rem}
+.pz.p1{background:var(--sun);padding-top:42px;padding-bottom:42px}
+.pz.p2{background:#d8e6e3}.pz.p3{background:#f4c9a0}
+
+/* faq + cta */
+details{background:var(--white);border-radius:14px;margin-bottom:10px;border:2px solid #d3e8e1}
+summary{cursor:pointer;font-weight:700;padding:16px 20px;list-style:none}
+summary::after{content:"+";float:right;font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 16px}
+.cta{background:linear-gradient(160deg,var(--lagoon),var(--deep));color:var(--white);text-align:center;border-radius:28px;padding:56px 24px}
+.cta p{max-width:46ch;margin:12px auto 26px;color:#cfe9e4}
+.cta .btn{font-size:1.1rem;padding:16px 30px}
+footer{text-align:center;padding:30px 20px 110px;color:#4a6b67;font-size:.9rem}
+.sticky{display:none}
+@media(max-width:820px){
+ .hero .wrap,.cols{grid-template-columns:1fr}
+ .games{grid-template-columns:1fr 1fr}
+ .strip .wrap{grid-template-columns:1fr 1fr}
+ .prizes{grid-template-columns:1fr}
+ section{padding:52px 0}
+ .tl li{grid-template-columns:84px 1fr}.tl li::before{left:101px}
+ nav .btn{display:none}
+ .sticky{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:30;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Langkawi Team Event</b><a class="btn wa" href="#join">Sign up your team</a></div></nav>
+
+<header class="hero">
+<div class="wrap">
+ <div>
+  <h1>Pickleball Langkawi <span>Team Event</span></h1>
+  <p>Eight teams. Five players each. One night of rallies, comebacks and bragging rights.</p>
+  <div class="facts"><span>24 December 2026</span><span>7PM – 12AM</span><span>Court Buddy Langkawi</span></div>
+  <a class="btn wa" href="#join">Register your team</a>
+ </div>
+ <svg class="scene" viewBox="0 0 600 340" role="img" aria-label="A pickleball bouncing back and forth over a net on a small palm island">
+  <circle cx="470" cy="70" r="34" fill="#ffc93c"/>
+  <g class="wave"><path d="M-60 270 q40-18 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 V340 H-60Z" fill="#13808a"/></g>
+  <ellipse cx="300" cy="262" rx="230" ry="34" fill="#f3d9a0"/>
+  <ellipse cx="300" cy="256" rx="200" ry="26" fill="#8fd14f"/>
+  <path d="M490 250 q-8-70 12-110" stroke="#7a5230" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M502 140 q-40-28-70-6 M502 140 q30-40 68-24 M502 140 q-10-44-52-48 M502 140 q38-14 56 14" stroke="#2f9e57" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <rect x="296" y="168" width="8" height="86" rx="3" fill="#fff"/>
+  <path d="M120 232 H480" stroke="#fff" stroke-width="3" opacity=".5"/>
+  <path d="M298 176 H110 M302 176 H490" stroke="#fff" stroke-width="2" opacity="0"/>
+  <path d="M110 182 L296 176 M304 176 L490 182" stroke="#fff" stroke-width="3"/>
+  <path d="M110 182 V250 M490 182 V250" stroke="#fff" stroke-width="4" opacity=".0"/>
+  <rect x="104" y="176" width="8" height="78" rx="3" fill="#fff"/><rect x="488" y="176" width="8" height="78" rx="3" fill="#fff"/>
+  <g stroke="#fff" stroke-width="1" opacity=".35"><path d="M130 180v50M150 180v50M170 180v50M190 180v50M210 180v50M230 180v50M250 180v50M270 180v50M320 178v50M340 178v50M360 178v50M380 178v50M400 178v50M420 178v50M440 178v50M460 178v50"/></g>
+  <ellipse class="shadow" cx="300" cy="250" rx="30" ry="6" fill="#08302f"/>
+  <g>
+   <circle r="15" fill="#c6f135" stroke="#08302f" stroke-width="2"/>
+   <g fill="#08302f" opacity=".55"><circle cx="-5" cy="-5" r="2"/><circle cx="5" cy="-4" r="2"/><circle cx="0" cy="3" r="2"/><circle cx="-7" cy="4" r="2"/><circle cx="7" cy="5" r="2"/></g>
+   <animateMotion dur="3s" repeatCount="indefinite" path="M60 235 Q 300 -20 540 235 Q 300 -20 60 235" calcMode="linear"/>
+  </g>
+ </svg>
+</div>
+</header>
+
+<div class="strip"><div class="wrap">
+ <div><b>8</b><small>teams</small></div>
+ <div><b>4</b><small>courts</small></div>
+ <div><b>RM150</b><small>per team</small></div>
+ <div><b>RM750</b><small>in prizes</small></div>
+</div></div>
+
+<section><div class="wrap">
+ <h2>How the night goes</h2>
+ <p class="lead">Everything happens on the same night at the same venue. Here is the flow from the first warm-up to the trophy.</p>
+ <ol class="tl">
+  <li><time>7:00 PM</time><div><h3>Warm-up</h3><p>Arrive, check in with your team, and loosen up on court.</p></div></li>
+  <li><time>8:00 PM</time><div><h3>Group stage</h3><p>8 teams are split into 2 groups of 4. Every team plays the other 3 teams in its group.</p></div></li>
+  <li><time>After groups</time><div><h3>Playoffs</h3><p>The top 2 teams from each group go through to the semi-finals.</p></div></li>
+  <li><time>By 11:30 PM</time><div><h3>Final and 3rd place match</h3><p>We aim to finish play by 11:30 PM.</p></div></li>
+  <li><time>Late night</time><div><h3>Prize giving</h3><p>Prizes for 1st, 2nd and 3rd place, then we wrap up together.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="dark"><div class="wrap">
+ <h2>One team, five players, five games</h2>
+ <p class="lead">Each team has 3 men, 1 woman and 1 veteran (a man aged 40 or above). A team match is 5 games, and every player plays exactly 2 of them. Tap a player to see which games they play.</p>
+ <div class="team" id="team">
+  <button class="chip c-V" data-p="V">Veteran<small>man, 40+</small></button>
+  <button class="chip c-W" data-p="W">Woman</button>
+  <button class="chip c-M" data-p="M1">Man 1</button>
+  <button class="chip c-M" data-p="M2">Man 2</button>
+  <button class="chip c-M" data-p="M3">Man 3</button>
+ </div>
+ <div class="games" id="games">
+  <div class="game" data-g="V W"><h3>Game 1</h3><p>Veteran mixed doubles</p><div class="pair"><i class="c-V">Veteran</i><i class="c-W">Woman</i></div></div>
+  <div class="game" data-g="M1 M2"><h3>Game 2</h3><p>Men's doubles</p><div class="pair"><i class="c-M">Man 1</i><i class="c-M">Man 2</i></div></div>
+  <div class="game" data-g="V M3"><h3>Game 3</h3><p>Veteran men's doubles</p><div class="pair"><i class="c-V">Veteran</i><i class="c-M">Man 3</i></div></div>
+  <div class="game" data-g="M1 W"><h3>Game 4</h3><p>Mixed doubles</p><div class="pair"><i class="c-M">Man 1</i><i class="c-W">Woman</i></div></div>
+  <div class="game" data-g="M2 M3"><h3>Game 5</h3><p>Men's doubles</p><div class="pair"><i class="c-M">Man 2</i><i class="c-M">Man 3</i></div></div>
+ </div>
+ <p class="note">Win 3 of the 5 games and your team wins the match.</p>
+</div></section>
+
+<section><div class="wrap">
+ <h2>From groups to the final</h2>
+ <p class="lead">Play your group, finish in the top 2, and you are in the semi-finals.</p>
+ <div class="cols">
+  <div class="card">
+   <h3>Group stage</h3>
+   <div class="grp"><div>Group A<small>4 teams</small></div><div>Group B<small>4 teams</small></div></div>
+   <ul><li>Round robin: you play every team in your group once.</li><li>Win a match, climb the table.</li><li>Top 2 in each group advance.</li></ul>
+  </div>
+  <div class="card">
+   <h3>Playoffs</h3>
+   <div class="bk">
+    <div class="stack"><div class="m">A1 vs B2<small>Semi-final</small></div><div class="m">B1 vs A2<small>Semi-final</small></div></div>
+    <div class="stack"><div class="m f">Final<small>Semi winners</small></div><div class="m t">3rd place match<small>Semi losers</small></div></div>
+    <div class="stack"><div class="m f">Champions</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:20px">
+  <h3>How games are scored</h3>
+  <ul><li>Rally scoring: every rally earns a point, and the first to 15 wins the game.</li><li>If it reaches 14–14, it is sudden death. The next point wins.</li><li>Group table order: match wins first, then head-to-head, then game difference, then point difference.</li></ul>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Prizes</h2>
+ <p class="lead">RM750 up for grabs.</p>
+ <div class="prizes">
+  <div class="pz p2"><b>RM250</b>2nd place</div>
+  <div class="pz p1"><b>RM350</b>1st place</div>
+  <div class="pz p3"><b>RM150</b>3rd place</div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <h2>Questions</h2>
+ <details><summary>Who can be on a team?</summary><p>Each team needs 3 men, 1 woman and 1 veteran. The veteran is a man aged 40 or above.</p></details>
+ <details><summary>Will everyone get to play?</summary><p>Yes. Each team match has 5 games, and each of your 5 players plays exactly 2 of them.</p></details>
+ <details><summary>How many teams can join?</summary><p>8 teams. Message us early to hold your spot.</p></details>
+ <details><summary>How much does it cost?</summary><p>RM150 per team, not per player.</p></details>
+ <details><summary>Where can I follow scores on the night?</summary><p>Live groups, order of play and the bracket will be on this website.</p></details>
+</div></section>
+
+<section id="join" style="padding-top:0"><div class="wrap">
+ <div class="cta">
+  <h2>Ready to play?</h2>
+  <p>Message us on WhatsApp with your team name and your five players. We will confirm your spot.</p>
+  <a class="btn wa" href="#join">Sign up on WhatsApp</a>
+ </div>
+</div></section>
+
+<footer>Pickleball Langkawi Team Event · 24 December 2026 · Court Buddy Langkawi</footer>
+<a class="btn sticky wa" href="#join">Sign up on WhatsApp</a>
+
+<script>
+(function(){
+ var url="https://wa.me/601155886168?text="+encodeURIComponent("Hi, I want to register a team for the Pickleball Langkawi Team Event (24 Dec).");
+ var icon='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l4.9-1.4A10 10 0 1 0 12 2Zm4.6 13.4c-.2.6-1.2 1.1-1.7 1.2-.4.1-1 .1-3.1-.7-2.600-1.100-4.200-3.700-4.400-3.900-.1-.2-1-1.400-1-2.600s.6-1.800.9-2c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.7 1.800c.1.200.1.300 0 .5l-.3.400-.4.400c-.1.100-.3.300-.1.600.2.300.8 1.200 1.600 1.900 1 .9 1.900 1.200 2.200 1.300.3.100.4.100.6-.1l.7-.9c.2-.2.4-.2.600-.1l1.700.8c.3.100.5.200.5.300.1.100.1.600-.1 1.200Z"/></svg>';
+ document.querySelectorAll(".wa").forEach(function(a){a.href=url;a.target="_blank";a.rel="noopener";a.insertAdjacentHTML("afterbegin",icon)});
+ var g=document.getElementById("games"),t=document.getElementById("team"),cur=null;
+ t.addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  var p=b.dataset.p,off=cur===p;cur=off?null:p;
+  t.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("sel",!off&&c===b)});
+  g.parentNode.classList.toggle("pick",!off);
+  g.querySelectorAll(".game").forEach(function(x){x.classList.toggle("on",!off&&x.dataset.g.split(" ").indexOf(p)>-1)});
+ });
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){var s=document.querySelector(".scene");s.pauseAnimations&&s.pauseAnimations()}
+})();
+</script>
+</body>
+</html>
