@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Langkawi Team Event</title>
+<style>
+:root{--deep:#08302f;--lagoon:#0b5d63;--pickle:#8fd14f;--sun:#ffc93c;--foam:#e9f6f1}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--foam);color:#12302e;padding:16px;max-width:900px;margin:auto}
+h1,h2{margin:20px 0 8px;color:var(--lagoon)}
+input,select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #9bbab4}
+button{background:var(--pickle);border:0;font-weight:700;cursor:pointer;color:var(--deep);margin:4px 4px 4px 0}
+button.alt{background:var(--sun)}
+.card,.tm,details{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid #d3e8e1}
+.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}.tm b{grid-column:1/-1}
+.gm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.gm span{flex:1 1 220px}.gm input{width:64px}
+summary{cursor:pointer;font-weight:700}small{color:#4a6b67}
+#err{color:#b3261e;font-weight:700}
+</style></head><body>
+<h1>Admin</h1>
+<div id="err"></div>
+<div id="lg" class="card">
+ <input id="em" type="email" placeholder="Email" autocomplete="username"> <input id="pw" type="password" placeholder="Password" autocomplete="current-password"> <button id="go">Log in</button>
+</div>
+<div id="app" hidden>
+ <h2>1. Teams</h2>
+ <p><small>Order each team's players as shown. Games are fixed by role, so each player plays exactly 2 games.</small></p>
+ <div id="teams"></div>
+ <button id="draw" class="alt">Random group draw</button><button id="save">Save teams</button>
+ <h2>2. Group fixtures</h2>
+ <p><small>Needs 4 saved teams in Group A and 4 in Group B. This replaces all existing matches.</small></p>
+ <button id="fx">Create group fixtures</button>
+ <h2>3. Scores</h2><div id="ms"></div>
+ <h2>4. Playoffs</h2>
+ <button id="semi">Create semi-finals</button><button id="fin">Create final and 3rd place</button>
+</div>
+<script src="app.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let D={teams:[],matches:[]},open=new Set();
+const run=f=>async()=>{$("err").textContent="";try{await f();await refresh()}catch(e){$("err").textContent=e.message}};
+const T=id=>(D.teams.find(t=>t.id==id)||{name:"?"}).name;
+const pn=(id,g)=>{const p=(D.teams.find(t=>t.id==id)||{}).players||[];return esc((p[g[1]]||ROLES[g[1]])+" + "+(p[g[2]]||ROLES[g[2]]))};
+const post=(p,b)=>api(p,{method:"POST",body:JSON.stringify(b)});
+const patch=(p,b)=>api(p,{method:"PATCH",body:JSON.stringify(b)});
+
+$("go").onclick=async()=>{try{await login($("em").value,$("pw").value);$("lg").hidden=true;$("app").hidden=false;await refresh()}catch(e){$("err").textContent=e.message}};
+
+async function refresh(){D=await load();drawTeams();drawMs()}
+
+function drawTeams(){
+ const box=$("teams");box.innerHTML="";
+ for(let i=0;i<8;i++){
+  const t=D.teams[i]||{players:[]},d=document.createElement("div");
+  d.className="tm";d.dataset.id=t.id||"";
+  d.innerHTML=`<b>Team ${i+1}</b><input class="n" placeholder="Team name" value="${esc(t.name)}"><select class="g"><option value="">Group</option><option${t.grp=="A"?" selected":""}>A</option><option${t.grp=="B"?" selected":""}>B</option></select>`+
+   ROLES.map((r,k)=>`<input class="p" placeholder="${r}" value="${esc((t.players||[])[k])}">`).join("");
+  box.append(d);
+ }
+}
+$("draw").onclick=()=>{
+ const ds=[...document.querySelectorAll(".tm")].filter(d=>d.querySelector(".n").value.trim());
+ ds.sort(()=>Math.random()-.5).forEach((d,i)=>d.querySelector(".g").value=i<ds.length/2?"A":"B");
+};
+$("save").onclick=run(async()=>{
+ for(const d of document.querySelectorAll(".tm")){
+  const name=d.querySelector(".n").value.trim();if(!name)continue;
+  const b={name,grp:d.querySelector(".g").value||null,players:[...d.querySelectorAll(".p")].map(x=>x.value.trim())};
+  d.dataset.id?await patch("teams?id=eq."+d.dataset.id,b):await post("teams",b);
+ }
+});
+$("fx").onclick=run(async()=>{
+ const n=g=>D.teams.filter(t=>t.grp==g).length;
+ if(n("A")!=4||n("B")!=4)throw new Error("Save 4 teams in Group A and 4 in Group B first.");
+ if(D.matches.length&&!confirm("This deletes all existing matches and scores. Continue?"))return;
+ await api("matches?id=gt.0",{method:"DELETE"});
+ await post("matches",fixtures(D.teams));
+});
+
+const LBL=m=>m.stage=="group"?"Group "+m.grp:STAGE[m.stage];
+function drawMs(){
+ $("ms").innerHTML=D.matches.map(m=>{
+  const r=res(m);
+  return `<details data-m="${m.id}"${open.has(m.id)?" open":""}><summary>${LBL(m)} · Court ${m.court} · ${esc(m.slot)} · ${esc(T(m.t1))} vs ${esc(T(m.t2))}${m.done?` · ✓ ${r.a}-${r.b}`:""}</summary>`+
+  GAMES.map((g,i)=>{const x=(m.games||[])[i]||{};return `<div class="gm"><span>Game ${i+1}, ${g[0]}<br><small>${pn(m.t1,g)} vs ${pn(m.t2,g)}</small></span><input type="number" min="0" class="a" value="${x.a??""}"> - <input type="number" min="0" class="b" value="${x.b??""}"></div>`}).join("")+
+  (m.stage!="group"?`<label><input type="checkbox" class="sk"${m.done&&(m.games||[]).length<5?" checked":""}> Skip remaining games (running out of time)</label><br>`:"")+
+  `<button class="sv">Save match</button></details>`}).join("")||"<p><small>No matches yet.</small></p>";
+}
+$("ms").addEventListener("toggle",e=>{const id=+e.target.dataset.m;e.target.open?open.add(id):open.delete(id)},true);
+$("ms").onclick=e=>{
+ if(!e.target.classList.contains("sv"))return;
+ const d=e.target.closest("details"),id=+d.dataset.m,m=D.matches.find(x=>x.id==id);
+ run(async()=>{
+  const games=[];
+  d.querySelectorAll(".gm").forEach(row=>{const a=row.querySelector(".a").value,b=row.querySelector(".b").value;if(a!==""&&b!=="")games.push({a:+a,b:+b})});
+  const r=res({games}),sk=d.querySelector(".sk");
+  const done=m.stage=="group"?games.length==5:(games.length==5||(sk&&sk.checked&&Math.max(r.a,r.b)>=3));
+  await patch("matches?id=eq."+id,{games,done});
+ })();
+};
+$("semi").onclick=run(async()=>{
+ const gm=D.matches.filter(m=>m.stage=="group");
+ if(!gm.length||gm.some(m=>!m.done))throw new Error("Finish all group matches first (all 5 games each).");
+ if(D.matches.some(m=>m.stage=="semi")&&!confirm("Semi-finals already exist. Replace them?"))return;
+ await api("matches?stage=in.(semi,final,third)",{method:"DELETE"});
+ const A=standings(D.teams,D.matches,"A"),B=standings(D.teams,D.matches,"B");
+ const base={stage:"semi",games:[],done:false};
+ await post("matches",[{...base,t1:A[0].id,t2:B[1].id,court:1,slot:"10:30 PM"},{...base,t1:B[0].id,t2:A[1].id,court:2,slot:"10:30 PM"}]);
+});
+$("fin").onclick=run(async()=>{
+ const s=D.matches.filter(m=>m.stage=="semi");
+ if(s.length!=2||s.some(m=>!m.done))throw new Error("Finish both semi-finals first.");
+ await api("matches?stage=in.(final,third)",{method:"DELETE"});
+ const base={games:[],done:false,slot:"11:20 PM"};
+ await post("matches",[{...base,stage:"final",t1:winner(s[0]),t2:winner(s[1]),court:1},{...base,stage:"third",t1:loser(s[0]),t2:loser(s[1]),court:2}]);
+});
+</script></body></html>
