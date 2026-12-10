@@ -15,9 +15,12 @@ button.alt{background:var(--sun)}
 .gm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.gm span{flex:0 1 auto}.gm input{width:64px}.gm select{padding:6px;max-width:120px}
 summary{cursor:pointer;font-weight:700}small{color:#4a6b67}
 #err{color:#b3261e;font-weight:700}
+#toast{position:fixed;right:16px;bottom:16px;max-width:320px;padding:12px 16px;border-radius:12px;background:#0b5d63;color:#fff;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:50}
+#toast.show{opacity:1;transform:none}#toast.bad{background:#b3261e}
+.cnt{margin:8px 0}.cnt .bad{color:#b3261e;font-weight:700}
 </style></head><body>
 <h1>Admin</h1>
-<div id="err"></div>
+<div id="err"></div><div id="toast" role="status"></div>
 <div id="lg" class="card">
  <input id="em" type="email" placeholder="Email" autocomplete="username"> <input id="pw" type="password" placeholder="Password" autocomplete="current-password"> <button id="go">Log in</button>
 </div>
@@ -37,7 +40,10 @@ summary{cursor:pointer;font-weight:700}small{color:#4a6b67}
 <script>
 const $=id=>document.getElementById(id);
 let D={teams:[],matches:[]},open=new Set();
-const run=f=>async()=>{$("err").textContent="";try{await f();await refresh()}catch(e){$("err").textContent=e.message}};
+let tt;
+function toast(t,bad){const e=$("toast");e.textContent=(bad?"":"✓ ")+t;e.className="show"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.className="",bad?6000:2200)}
+const MSG={save:"Teams saved",fx:"Group fixtures created",semi:"Semi-finals created",fin:"Final and 3rd place match created"};
+const run=(f,msg)=>async e=>{try{const r=await f();await refresh();if(r!==false)toast(msg||MSG[e&&e.currentTarget&&e.currentTarget.id]||"Saved and updated")}catch(x){toast(x.message,1)}};
 const T=id=>(D.teams.find(t=>t.id==id)||{name:"?"}).name;
 const post=(p,b)=>api(p,{method:"POST",body:JSON.stringify(b)});
 const patch=(p,b)=>api(p,{method:"PATCH",body:JSON.stringify(b)});
@@ -58,7 +64,7 @@ function drawTeams(){
 }
 $("draw").onclick=()=>{
  const ds=[...document.querySelectorAll(".tm")].filter(d=>d.querySelector(".n").value.trim());
- ds.sort(()=>Math.random()-.5).forEach((d,i)=>d.querySelector(".g").value=i<ds.length/2?"A":"B");
+ ds.sort(()=>Math.random()-.5).forEach((d,i)=>d.querySelector(".g").value=i<ds.length/2?"A":"B");toast("Groups drawn. Click Save teams to keep them.");
 };
 $("save").onclick=run(async()=>{
  for(const d of document.querySelectorAll(".tm")){
@@ -70,11 +76,17 @@ $("save").onclick=run(async()=>{
 $("fx").onclick=run(async()=>{
  const n=g=>D.teams.filter(t=>t.grp==g).length;
  if(n("A")!=4||n("B")!=4)throw new Error("Save 4 teams in Group A and 4 in Group B first.");
- if(D.matches.length&&!confirm("This deletes all existing matches and scores. Continue?"))return;
+ if(D.matches.length&&!confirm("This deletes all existing matches and scores. Continue?"))return false;
  await api("matches?id=gt.0",{method:"DELETE"});
  await post("matches",fixtures(D.teams));
 });
 
+function cnt(d){
+ const m=D.matches.find(x=>x.id==+d.dataset.m),c={1:{},2:{}};
+ d.querySelectorAll(".gm").forEach(r=>[1,2].forEach(s=>r.querySelectorAll(".s"+s).forEach(x=>c[s][x.value]=(c[s][x.value]||0)+1)));
+ d.querySelector(".cnt").innerHTML=[1,2].map(s=>`<div><small><b>${esc(T(m["t"+s]))}</b>: `+[0,1,2,3,4].map(i=>`<span class="${(c[s][i]||0)>2?"bad":""}">${esc(pname(team(m["t"+s]),i))} ${c[s][i]||0}/2</span>`).join(" · ")+`</small></div>`).join("")+"";
+}
+$("ms").addEventListener("change",e=>{const d=e.target.closest("details");if(d)cnt(d)});
 const LBL=m=>m.stage=="group"?"Group "+m.grp:STAGE[m.stage];
 const team=id=>D.teams.find(x=>x.id==id);
 const sel=(m,i,s)=>{const t=team(s==1?m.t1:m.t2),cur=pp((m.games||[])[i],i,s);
@@ -86,7 +98,8 @@ function drawMs(){
   `<p><small>Pick who plays each game (each player max 2 games), then enter scores.</small></p>`+
   GAMES.map((g,i)=>{const x=(m.games||[])[i]||{};return `<div class="gm"><b>G${i+1} ${g[0]}</b><span>${sel(m,i,1)}</span> vs <span>${sel(m,i,2)}</span><input type="number" min="0" class="a" value="${x.a??""}"> - <input type="number" min="0" class="b" value="${x.b??""}"></div>`}).join("")+
   (m.stage!="group"?`<label><input type="checkbox" class="sk"${m.done&&scored(m)<5?" checked":""}> Skip remaining games (running out of time)</label><br>`:"")+
-  `<button class="sv">Save match</button></details>`}).join("")||"<p><small>No matches yet.</small></p>";
+  `<div class="cnt"></div><button class="sv">Save match</button></details>`}).join("")||"<p><small>No matches yet.</small></p>";
+ document.querySelectorAll("#ms details").forEach(cnt);
 }
 $("ms").addEventListener("toggle",e=>{const id=+e.target.dataset.m;e.target.open?open.add(id):open.delete(id)},true);
 $("ms").onclick=e=>{
@@ -107,12 +120,12 @@ $("ms").onclick=e=>{
   const r=res({games}),n=scored({games}),sk=d.querySelector(".sk");
   const done=m.stage=="group"?n==5:(n==5||(sk&&sk.checked&&Math.max(r.a,r.b)>=3));
   await patch("matches?id=eq."+id,{games,done});
- })();
+ },"Match saved and updated")();
 };
 $("semi").onclick=run(async()=>{
  const gm=D.matches.filter(m=>m.stage=="group");
  if(!gm.length||gm.some(m=>!m.done))throw new Error("Finish all group matches first (all 5 games each).");
- if(D.matches.some(m=>m.stage=="semi")&&!confirm("Semi-finals already exist. Replace them?"))return;
+ if(D.matches.some(m=>m.stage=="semi")&&!confirm("Semi-finals already exist. Replace them?"))return false;
  await api("matches?stage=in.(semi,final,third)",{method:"DELETE"});
  const A=standings(D.teams,D.matches,"A"),B=standings(D.teams,D.matches,"B");
  const base={stage:"semi",games:[],done:false};
